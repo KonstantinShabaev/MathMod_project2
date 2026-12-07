@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+out/
+data/*.zip
+!data/sample_feed.zip
+# большой фид не коммитим, его версия записана в data/FEED_VERSION.md
