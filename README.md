@@ -4,14 +4,17 @@
 
 ## Данные
 
-Фид `ru-spb-feed.zip` (≈35 МБ) **не лежит в git**. Версия, SHA-256 и ссылка — в [data/FEED_VERSION.md](data/FEED_VERSION.md).
-Ссылка `latest` обновляется ~2 раза в сутки, поэтому **все работают с одним и тем же файлом**: получите его у автора задания 1 и проверьте:
+Фид `ru-spb-feed.zip` (≈35 МБ) **не лежит в git**, зафиксированная копия — в релизе:
+https://github.com/KonstantinShabaev/MathMod_project2/releases/tag/feed-2026-12-06
+(версия от 2026-12-06, SHA-256 и источник — в [data/FEED_VERSION.md](data/FEED_VERSION.md)).
+Ссылка `latest` у источника обновляется ~2 раза в сутки, поэтому **все работают только с этой копией**:
 
 ```bash
-python3 fetch_feed.py --verify          # должно быть «СОВПАДАЕТ»
+python3 fetch_feed.py            # скачает data/ru-spb-feed.zip из релиза и проверит SHA-256
+python3 fetch_feed.py --verify   # проверить уже лежащий файл (должно быть «СОВПАДАЕТ»)
 ```
 
-Положить файл как `data/ru-spb-feed.zip`. Python 3.10+, внешних библиотек нет (для графов/графиков можно добавить, записывайте в `requirements.txt`).
+Файл лежит как `data/ru-spb-feed.zip` (в `.gitignore`). Python 3.10+, внешних библиотек нет (для графов/графиков можно добавить, записывайте в `requirements.txt`).
 
 ## Быстрый старт
 
