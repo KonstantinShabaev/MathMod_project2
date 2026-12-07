@@ -2,6 +2,8 @@
 
 Показатели качества обслуживания маршрутов, остановок и поездок с пересадкой по расписанию (GTFS). Задание: [docs/task.pdf](docs/task.pdf), план и чек-листы: [docs/TASKS.md](docs/TASKS.md).
 
+Команда 1: Адмиралтейский, Центральный и Колпинский районы.
+
 ## Данные
 
 Фид `ru-spb-feed.zip` (≈35 МБ) **не лежит в git**, зафиксированная копия — в релизе:
@@ -14,7 +16,7 @@ python3 fetch_feed.py            # скачает data/ru-spb-feed.zip из ре
 python3 fetch_feed.py --verify   # проверить уже лежащий файл (должно быть «СОВПАДАЕТ»)
 ```
 
-Файл лежит как `data/ru-spb-feed.zip` (в `.gitignore`). Python 3.10+, внешних библиотек нет (для графов/графиков можно добавить, записывайте в `requirements.txt`).
+Файл лежит как `data/ru-spb-feed.zip` (в `.gitignore`). Python 3.10+, задание 1 не требует сторонних библиотек. Зависимости задания 2 — в `requirements-task2.txt`.
 
 ## Быстрый старт
 
@@ -44,6 +46,7 @@ deps = feed.departures("24920", day)
 | `quality.py` | проверки качества данных |
 | `compare_policies.py` | сравнение политик обработки |
 | `test_task1.py` | тесты на искусственных фидах |
+| `network_graphs.py`, `task2_graphs.py` | построение графов и воспроизведение результатов задания 2 |
 | `results/` | CSV результатов (в git — небольшие) |
 | `docs/` | задание, план, допущения |
 | `report/` | заготовка отчёта |
@@ -55,3 +58,22 @@ deps = feed.departures("24920", day)
 | 1 | таблица проблем | `python3 quality.py data/ru-spb-feed.zip --date 2026-12-08 --out results/task1_problems.csv` |
 | 1 | сравнение политик | `python3 compare_policies.py data/ru-spb-feed.zip --date 2026-12-08 --out results/task1_policies.csv` |
 | 1 | тесты | `python3 -m unittest -v test_task1` |
+
+| 2 | оба графа, таблица характеристик, пары и рисунок | `python3 task2_graphs.py data/ru-spb-feed.zip` |
+| 2 | тесты | `python3 -m unittest -v test_task2` |
+
+Перед запуском задания 2 установите зависимости в виртуальном окружении:
+
+```bash
+python3 -m venv out/venv
+source out/venv/bin/activate
+python3 -m pip install -r requirements-task2.txt
+python3 fetch_feed.py               # если фид ещё не скачан
+python3 fetch_feed.py --verify
+python3 -m unittest -v              # все тесты
+python3 task2_graphs.py data/ru-spb-feed.zip --date 2026-12-08 --radius 250
+```
+
+Команда сохраняет списки вершин и рёбер обоих графов, точки пересадки,
+таблицу характеристик и рисунок в `out/task2/`.
+Раздел отчёта с интерпретацией — [report/task2.md](report/task2.md).
