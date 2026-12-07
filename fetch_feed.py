@@ -1,11 +1,11 @@
 """Скачивание и фиксация версии фида (задание 1, п. 1).
 
-    python3 fetch_feed.py                         # скачать latest -> data/ru-spb-feed.zip и записать data/FEED_VERSION.md
+    python3 fetch_feed.py                         # скачать зафиксированную версию из релиза команды -> data/ru-spb-feed.zip и проверить SHA-256
     python3 fetch_feed.py --record data/ru-spb-feed.zip   # только посчитать SHA-256 уже имеющегося файла
     python3 fetch_feed.py --verify                # проверить, что файл совпадает с записью в FEED_VERSION.md
 
-ВАЖНО: ссылка latest обновляется примерно дважды в сутки, поэтому ВСЯ команда должна работать с одним и тем же файлом.
-Файл не лежит в git (35 МБ) — он передаётся внутри команды; его SHA-256 записан в data/FEED_VERSION.md.
+ВАЖНО: ссылка latest у источника обновляется примерно дважды в сутки, поэтому ВСЯ команда работает с одним и тем же файлом —
+копией в релизе репозитория (в git сам файл не лежит). SHA-256 записан в data/FEED_VERSION.md.
 """
 import argparse
 import datetime as dt
@@ -15,7 +15,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-URL = "https://github.com/deevroman/ru-gtfs/releases/download/latest/ru-spb-feed.zip"
+SOURCE_URL = "https://github.com/deevroman/ru-gtfs/releases/download/latest/ru-spb-feed.zip"   # исходный источник (меняется 2 раза в сутки)
+URL = "https://github.com/KonstantinShabaev/MathMod_project2/releases/download/feed-2026-12-06/ru-spb-feed.zip"   # зафиксированная версия команды
 RELEASES = "https://github.com/deevroman/ru-gtfs/releases"
 DEFAULT = Path("data/ru-spb-feed.zip")
 VERSION_FILE = Path("data/FEED_VERSION.md")
@@ -38,7 +39,8 @@ def write_version(path: Path, last_modified: str | None) -> None:
         f"- Last-Modified источника: {last_modified or 'неизвестно'}\n"
         f"- Размер: {path.stat().st_size} байт\n"
         f"- SHA-256: `{sha256(path)}`\n"
-        f"- Ссылка: {URL}\n"
+        f"- Ссылка на источник: {SOURCE_URL}\n"
+        f"- Копия для команды (релиз): {URL}\n"
         f"- Выпуски: {RELEASES}\n\n"
         "Сам файл хранится вне git; все результаты считаются только на файле с этой контрольной суммой.\n",
         encoding="utf-8",
@@ -70,8 +72,9 @@ def main():
         last_modified = response.headers.get("Last-Modified")
         while chunk := response.read(1 << 20):
             f.write(chunk)
-    write_version(a.out, last_modified)
-    print(f"Скачано: {a.out} ({a.out.stat().st_size} байт), версия записана в {VERSION_FILE}")
+    print(f"Скачано: {a.out} ({a.out.stat().st_size} байт)")
+    if not verify(a.out):
+        sys.exit("Контрольная сумма не совпала с data/FEED_VERSION.md")
 
 
 if __name__ == "__main__":

@@ -8,9 +8,10 @@
 | Last-Modified источника | Sun, 06 Dec 2026 11:42:17 GMT |
 | Размер | 35 537 991 байт |
 | SHA-256 | `2ba6bda5040b4e686b59e3fe4b146e64a5702cbcdafc14640233ec34538e554f` |
-| Ссылка | https://github.com/deevroman/ru-gtfs/releases/download/latest/ru-spb-feed.zip |
+| Ссылка на источник | https://github.com/deevroman/ru-gtfs/releases/download/latest/ru-spb-feed.zip |
+| Копия для воспроизведения | https://github.com/KonstantinShabaev/MathMod_project2/releases/download/feed-2026-12-06/ru-spb-feed.zip |
 
-Ссылка `latest` обновляется дважды в сутки — конкретный файл сохраняем до конца курса (`python3 fetch_feed.py --verify`).
+Ссылка `latest` обновляется дважды в сутки — конкретный файл сохранён в релизе репозитория и хранится до конца курса (`python3 fetch_feed.py`, затем `--verify`).
 
 ## Размеры основных таблиц (строк без заголовка)
 | Таблица | Строк |
