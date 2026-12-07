@@ -58,8 +58,8 @@ deps = feed.departures("24920", day)
 | 1 | таблица проблем | `python3 quality.py data/ru-spb-feed.zip --date 2026-12-08 --out results/task1_problems.csv` |
 | 1 | сравнение политик | `python3 compare_policies.py data/ru-spb-feed.zip --date 2026-12-08 --out results/task1_policies.csv` |
 | 1 | тесты | `python3 -m unittest -v test_task1` |
-
-| 2 | оба графа, таблица характеристик, пары и рисунок | `python3 task2_graphs.py data/ru-spb-feed.zip` |
+| 2 | оба графа, характеристики, пары и рисунок за 8 декабря | `python3 task2_graphs.py data/ru-spb-feed.zip --date 2026-12-08 --out out/task2-2026-12-08` |
+| 2 | те же результаты за 13 декабря | `python3 task2_graphs.py data/ru-spb-feed.zip --date 2026-12-13 --out out/task2-2026-12-13` |
 | 2 | тесты | `python3 -m unittest -v test_task2` |
 
 Перед запуском задания 2 установите зависимости в виртуальном окружении:
@@ -71,9 +71,11 @@ python3 -m pip install -r requirements-task2.txt
 python3 fetch_feed.py               # если фид ещё не скачан
 python3 fetch_feed.py --verify
 python3 -m unittest -v              # все тесты
-python3 task2_graphs.py data/ru-spb-feed.zip --date 2026-12-08 --radius 250
+for day in 2026-12-08 2026-12-13; do
+    python3 task2_graphs.py data/ru-spb-feed.zip --date "$day" --out "out/task2-$day"
+done
 ```
 
 Команда сохраняет списки вершин и рёбер обоих графов, точки пересадки,
-таблицу характеристик и рисунок в `out/task2/`.
+таблицу характеристик и рисунок отдельно для каждой даты в `out/task2-YYYY-MM-DD/`.
 Раздел отчёта с интерпретацией — [report/task2.md](report/task2.md).
