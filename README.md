@@ -96,3 +96,17 @@ python3 task4_stops.py data/ru-spb-feed.zip
 Полный охват: `results/task4_all_platforms.csv`, `results/task4_all_corridors.csv`, `results/task4_district_summary.csv`; сравнения: `results/task4_route_comparison.csv`; искусственные расписания: `results/task4_synthetic.csv`. Восемь иллюстраций: `results/task4_stops.csv`, `results/task4_example_selection.csv`, `results/task4_stops.png`. Общие распределения: `results/task4_all_districts.png`. Методика и выводы: [report/task4.md](report/task4.md), [карточки](report/cards/task4_metrics.md). Команды из корня репозитория.
 
 V3: `passenger_access.py`, `task4_diagnostics.py`, `test_access.py`; аудит `results/task4_access_inventory.csv`, `results/task4_access_exclusions.csv`, `results/task4_access_fields.csv`; чувствительность `results/task4_sensitivity.csv`, корреляции `results/task4_correlations.csv`, рисунок `results/task4_diagnostics.png`.
+
+## Бонусы — сеть и интерактивная карта
+
+```bash
+python3 -m pip install -r requirements-task2.txt -r requirements-bonus.txt
+python3 fetch_feed.py --verify
+python3 -m unittest -v test_bonus
+python3 task4_stops.py data/ru-spb-feed.zip
+python3 bonus_network.py data/ru-spb-feed.zip
+```
+
+Сводка и детализация: `results/bonus_network_summary.csv`, `results/bonus_network_corridors.csv`, график `results/bonus_network.png`, интерактивная карта `results/bonus_stops_map.html` (открыть скачанный HTML в браузере с интернетом), [отчёт](report/bonus.md) и [карточка](report/cards/bonus_network.md).
+
+Пересоздать только интерактивную карту без скачивания GTFS: `python3 bonus_network.py --map-only`. Уличная подложка OpenFreeMap (при наличии сети), резервный слой — встроенные границы районов. Для Leaflet нужны доступные CDN. Периоды переключаются по одному.
