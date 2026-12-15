@@ -1,0 +1,10 @@
+﻿case,departures_min,window_start_min,window_end_min,expected_mean_min,actual_mean_min,expected_risk,actual_risk,expected_coverage,actual_coverage,passed
+regular,0;10;20;30;40;50;60,0,60,5,5.0,0,0.0,1,1.0,True
+pairs,0;1;20;21;40;41;60,0,60,9.05,9.05,0.45,0.45,1,1.0,True
+long_gap,0;5;10;15;20;50;60,0,60,9.166666666666666,9.166666666666666,0.3333333333333333,0.3333333333333333,1,1.0,True
+simultaneous,0;0;20;20;40;40;60,0,60,10,10.0,0.5,0.5,1,1.0,True
+empty,,0,10,,,1,1.0,0,0.0,True
+single,10,0,10,5,5.0,0,0.0,1,1.0,True
+after_window,15,0,10,10,10.0,0.5,0.5,1,1.0,True
+uncovered,5,0,10,,,0.5,0.5,0.5,0.5,True
+after_midnight,1430;1440;1450,1430,1450,5,5.0,0,0.0,1,1.0,True
