@@ -96,3 +96,20 @@ python3 task4_stops.py data/ru-spb-feed.zip
 Полный охват: `results/task4_all_platforms.csv`, `results/task4_all_corridors.csv`, `results/task4_district_summary.csv`; сравнения: `results/task4_route_comparison.csv`; искусственные расписания: `results/task4_synthetic.csv`. Восемь иллюстраций: `results/task4_stops.csv`, `results/task4_example_selection.csv`, `results/task4_stops.png`. Общие распределения: `results/task4_all_districts.png`. Методика и выводы: [report/task4.md](report/task4.md), [карточки](report/cards/task4_metrics.md). Команды из корня репозитория.
 
 V3: `passenger_access.py`, `task4_diagnostics.py`, `test_access.py`; аудит `results/task4_access_inventory.csv`, `results/task4_access_exclusions.csv`, `results/task4_access_fields.csv`; чувствительность `results/task4_sensitivity.csv`, корреляции `results/task4_correlations.csv`, рисунок `results/task4_diagnostics.png`.
+
+## Задание 5 — поездки с пересадкой
+
+```bash
+python3 -m pip install -r requirements-task2.txt
+python3 fetch_feed.py --verify
+python3 -m unittest -v test_task5
+python3 task5_pairs.py
+python3 task5_transfers.py
+python3 task5_plots.py
+```
+
+Команды выполняются из корня репозитория в указанном порядке. Для выбора пар используется `results/task2_candidate_pairs.csv` из задания 2.
+
+Выбор пяти пар остановок по графу маршрутов — `results/task5_pairs.csv`. Показатели поездок, сравнение с прямыми маршрутами и анализ чувствительности к запасу 3, 5 и 7 минут — `results/task5_metrics.csv`. Графики времени в пути — `results/task5_pair1.png` и `results/task5_pair2.png`.
+
+Методика и выводы — [report/task5.md](report/task5.md), [карточки показателей](report/cards/task5_metrics.md).
