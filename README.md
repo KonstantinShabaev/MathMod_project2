@@ -113,3 +113,17 @@ python3 task5_plots.py
 Выбор пяти пар остановок по графу маршрутов — `results/task5_pairs.csv`. Показатели поездок, сравнение с прямыми маршрутами и анализ чувствительности к запасу 3, 5 и 7 минут — `results/task5_metrics.csv`. Графики времени в пути — `results/task5_pair1.png` и `results/task5_pair2.png`.
 
 Методика и выводы — [report/task5.md](report/task5.md), [карточки показателей](report/cards/task5_metrics.md).
+
+## Задание 6 — проверка показателей
+
+Команды из корня репозитория. При отсутствии фида скачайте его командой `python3 fetch_feed.py`.
+
+```bash
+python3 fetch_feed.py --verify
+python3 -m unittest -v test_task6
+python3 task6_validation.py
+```
+
+Тесты проверяют свойства показателей заданий 3–5 и воспроизводят два контрпримера. Для задания 6 достаточно стандартной библиотеки Python.
+
+Три файла `results/task6_*_frequency.csv` содержат частоты и показатели для маршрутов, остановочных перегонов и пар с пересадкой. Сводка и примеры расхождений — `results/task6_rankings.csv` и `results/task6_reversals.csv`. Методика и выводы приведены в [report/task6.md](report/task6.md).
